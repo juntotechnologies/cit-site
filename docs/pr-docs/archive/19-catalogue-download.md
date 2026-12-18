@@ -1,6 +1,6 @@
 # PR 19: Download the Catalogue as CSV or Excel
 
-Status: underway
+Status: done (merged on 2026-12-18, commit `7cf9999`, on Shaun's go-ahead; the Netlify preview was not walked by the agent)
 
 Branch: `feature/catalogue-download`
 
@@ -93,4 +93,4 @@ Run on the head commit. Node 22 in the agent container.
 
 ## Related Docs
 
-- [PR 17: Larger Structure Images on Product Cards](./archive/17-larger-structure-images.md)
+- [PR 17: Larger Structure Images on Product Cards](./17-larger-structure-images.md)

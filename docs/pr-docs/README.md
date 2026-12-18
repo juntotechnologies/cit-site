@@ -6,13 +6,13 @@ Short PR-specific notes for completed and planned work.
 
 | Doc | Description |
 |-----|-------------|
-| [PR 19: Download the Catalogue as CSV or Excel](./19-catalogue-download.md) | Download the full or the filtered catalogue as CSV or Excel from the products page. |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive
 
 | Doc | Description |
 |-----|-------------|
+| [PR 19: Download the Catalogue as CSV or Excel](./archive/19-catalogue-download.md) | Download the full or the filtered catalogue as CSV or Excel from the products page. |
 | [PR 17: Larger Structure Images on Product Cards](./archive/17-larger-structure-images.md) | Draw each structure at the size of its card, with a layout check that fails when it is too small. |
 | [PR 15: Fix Cut Product Formulas and Add an Analytics Consent Notice](./archive/15-product-formulas-and-consent-notice.md) | Fix 12 cut formulas and 2 cut names, and ask the visitor before Google Analytics runs. |
 | [PR 12: SEO and Agent Files From One Source, Calm Phone-First Polish](./archive/12-seo-agents-and-polish.md) | Generate the SEO and agent files from one JSON source, make the look calm and phone-first, and add lint, built-page and layout checks. |
