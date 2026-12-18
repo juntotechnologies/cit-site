@@ -1,4 +1,8 @@
 import { z } from "zod";
+import { isDocumentHref } from "../lib/product-documents.js";
+
+/** An SDS or CoA address: a /documents/ path (a file in public/documents/) or an https:// address. */
+const documentHref = z.string().refine(isDocumentHref, { message: "must be a /documents/ path or an https:// address" }).optional();
 
 export const ProductSchema = z.object({
   catalog_number:   z.string().optional(),
@@ -16,6 +20,9 @@ export const ProductSchema = z.object({
   synonyms:         z.string().optional(),
   description:      z.string().optional(),
   tags:             z.array(z.string()).optional(),
+  // Document fields (see docs/product-documents.md)
+  sds_url:          documentHref,
+  coa_url:          documentHref,
 });
 
 export type Product = z.infer<typeof ProductSchema>;
