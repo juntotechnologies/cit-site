@@ -2,10 +2,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { movedRedirects } from "../src/lib/moved-paths.js";
 import { getLegacyProductPath, getProductPath } from "../src/lib/product-url.js";
 
 const products = JSON.parse(readFileSync(new URL("../data/products.json", import.meta.url), "utf8"));
 const redirectsText = readFileSync(new URL("../public/_redirects", import.meta.url), "utf8");
+const moved = JSON.parse(readFileSync(new URL("../data/moved-paths.json", import.meta.url), "utf8"));
 
 function catalogPath(product) {
   return `/products/${product.catalog_number.toLowerCase()}/`;
@@ -25,6 +27,10 @@ function parseRedirects(text) {
   );
 }
 
+function canonicalPath(product) {
+  return getProductPath(product, products);
+}
+
 function redirectPairs(product) {
   const canonical = getProductPath(product, products);
   const legacy = getLegacyProductPath(product);
@@ -33,7 +39,7 @@ function redirectPairs(product) {
 }
 
 test("generated redirects file matches product canonical URL decisions", () => {
-  const expected = new Map(products.flatMap(redirectPairs));
+  const expected = new Map([...products.flatMap(redirectPairs), ...movedRedirects(moved, products, canonicalPath)]);
   const actual = parseRedirects(redirectsText);
   assert.deepEqual(actual, new Map([...expected.entries()].sort(([a], [b]) => a.localeCompare(b))));
 });

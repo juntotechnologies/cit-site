@@ -6,6 +6,7 @@ Short PR-specific notes for completed and planned work.
 
 | Doc | Description |
 |-----|-------------|
+| [PR 25: December 2026 Product List](./25-product-list-dec2026.md) | Add 62 products, remove 2, renumber 2 and fix CAS numbers checked on PubChem; moved pages redirect; DEA List I guard. |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive

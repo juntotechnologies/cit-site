@@ -19,7 +19,7 @@ function assertRequiredFields(product) {
 }
 
 test("catalog data contains the expected required fields for every product", () => {
-  assert.equal(products.length, 1066);
+  assert.equal(products.length, 1127);
   products.forEach(assertRequiredFields);
   // Products added directly (not migrated from the old WordPress site)
   // have no legacy `url` - that's expected, not missing data.
@@ -98,4 +98,22 @@ function assertDocumentHref(href) {
 
 test("each SDS and CoA address is allowed, and each site path has its file in public/", () => {
   products.flatMap(documentHrefs).forEach(assertDocumentHref);
+});
+
+/** DEA List I chemicals (21 CFR 1310.02(a)). We do not list them on the website. */
+const DEA_LIST_I = new Map([
+  ["103-79-7", "phenylacetone (P2P)"], ["299-42-3", "ephedrine"], ["90-82-4", "pseudoephedrine"], ["14838-15-4", "phenylpropanolamine"],
+  ["4676-39-5", "3,4-methylenedioxyphenyl-2-propanone"], ["120-57-0", "piperonal"], ["94-59-7", "safrole"], ["120-58-1", "isosafrole"],
+  ["79-24-3", "nitroethane"], ["103-82-2", "phenylacetic acid"], ["74-89-5", "methylamine"], ["75-04-7", "ethylamine"],
+  ["10034-85-2", "hydriodic acid"], ["7553-56-2", "iodine"], ["7723-14-0", "red phosphorus"], ["12185-10-3", "white phosphorus"],
+  ["6303-21-5", "hypophosphorous acid"], ["113-15-5", "ergotamine"], ["60-79-7", "ergonovine"], ["82-58-6", "lysergic acid"],
+  ["140-29-4", "benzyl cyanide"], ["118-92-3", "anthranilic acid"], ["89-52-1", "N-acetylanthranilic acid"], ["110-89-4", "piperidine"],
+  ["41661-47-6", "4-piperidone"], ["79099-07-3", "1-boc-4-piperidone"], ["39742-60-4", "N-phenethyl-4-piperidone"],
+  ["23056-29-3", "4-anilinopiperidine"], ["125541-22-2", "1-boc-4-anilinopiperidine"], ["96-48-0", "gamma-butyrolactone"],
+  ["4468-48-8", "alpha-phenylacetoacetonitrile"], ["16648-44-5", "methyl alpha-phenylacetoacetate"], ["552-79-4", "N-methylephedrine"],
+]);
+
+test("no product is a DEA List I chemical", () => {
+  const listed = products.filter((product) => DEA_LIST_I.has(product.cas)).map((product) => `${product.catalog_number} ${product.name}`);
+  assert.deepEqual(listed, []);
 });
