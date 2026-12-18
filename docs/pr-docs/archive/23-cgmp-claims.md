@@ -1,6 +1,6 @@
 # PR 23: Remove the cGMP Claims From the Public Site
 
-Status: in-scope work complete
+Status: done
 
 Branch: `bugfix/cgmp-claims`
 
