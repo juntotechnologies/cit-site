@@ -6,6 +6,9 @@ import { getProductPath, getProductSlug } from "../../lib/product-url.js";
 import { breadcrumbSchema, productDescription, productHeading, productSchema } from "../../lib/seo.js";
 import { parseProducts, type Product } from "../../types/product";
 import rawProducts from "../../../data/products.json";
+import features from "../../../data/features.json";
+import { productRfqHref } from "../../lib/rfq-link.js";
+import { productDocuments } from "../../lib/product-documents.js";
 
 export function getStaticPaths() {
   const products = parseProducts(rawProducts as unknown[]);
@@ -21,7 +24,8 @@ const { product: p, path } = Astro.props;
 const trail = [{ name: "Home", path: "/" }, { name: "Products", path: "/products/" }, { name: p.name ?? "Product", path }];
 const records = [productSchema(SITE, p, path), breadcrumbSchema(SITE, trail)];
 const ogImage = p.image_file ? `/images/${p.image_file}` : undefined;
-const rfqHref = `/rfq/?product=${encodeURIComponent(p.name || "")}&cat=${encodeURIComponent(p.catalog_number || "")}&cas=${encodeURIComponent(p.cas || "")}`;
+const rfqHref = productRfqHref(p);
+const documents = features.productDocuments ? productDocuments(p) : [];
 ---
 <Layout
   title={productHeading(p)}
@@ -83,6 +87,17 @@ const rfqHref = `/rfq/?product=${encodeURIComponent(p.name || "")}&cat=${encodeU
               <tr><th>Synonyms</th><td>{p.synonyms}</td></tr>
             )}
           </table>
+
+          {documents.length > 0 && (
+            <section class="product-documents" aria-labelledby="documents-heading">
+              <h2 class="muted-heading" id="documents-heading">Documents</h2>
+              <div class="actions actions--start">
+                {documents.map((doc) => (
+                  <a href={doc.href} class="btn btn-outline" aria-label={`${doc.action}: ${doc.label}`} {...(doc.available ? { target: "_blank", rel: "noopener" } : {})}>{doc.action}</a>
+                ))}
+              </div>
+            </section>
+          )}
 
           {p.description && (
             <div>

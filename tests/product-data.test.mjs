@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { DOCUMENT_TYPES, isDocumentHref, isLocalDocument } from "../src/lib/product-documents.js";
 
 const products = JSON.parse(readFileSync(new URL("../data/products.json", import.meta.url), "utf8"));
 const metadata = JSON.parse(readFileSync(new URL("../data/metadata.json", import.meta.url), "utf8"));
@@ -73,4 +74,17 @@ test("no molecular formula is cut off inside a bracket", () => {
 test("product names are complete where a supplier name once ended mid-word", () => {
   assert.equal(productByNumber("M107").name, "2-METHYL-N-ETHYL-N-(2-CYANOETHYL)-4-AMINOBENZALDEHYDE");
   assert.equal(productByNumber("T079").name, "TETRAMETHYLAMMONIUM HYDROXIDE, 25 WT.% SOLUTION IN METHANOL");
+});
+
+function documentHrefs(product) {
+  return DOCUMENT_TYPES.map((type) => product[type.field]).filter(Boolean);
+}
+
+function assertDocumentHref(href) {
+  assert.ok(isDocumentHref(href), `${href} should be a /documents/ path or an https:// address`);
+  if (isLocalDocument(href)) assert.ok(existsSync(new URL(`../public${href}`, import.meta.url)), `${href} should exist in public/`);
+}
+
+test("each SDS and CoA address is allowed, and each site path has its file in public/", () => {
+  products.flatMap(documentHrefs).forEach(assertDocumentHref);
 });
