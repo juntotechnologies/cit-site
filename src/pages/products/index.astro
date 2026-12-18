@@ -4,6 +4,9 @@ import { getProductPath } from "../../lib/product-url.js";
 import { SITE } from "../../config/site";
 import { parseProducts, CIT_LABEL } from "../../types/product";
 import rawProducts from "../../../data/products.json";
+import features from "../../../data/features.json";
+import CatalogueDownload from "../../components/CatalogueDownload.astro";
+import { downloadPath } from "../../lib/catalogue-export.js";
 
 const productsData = parseProducts(rawProducts as unknown[]);
 const productViewData = productsData.map((product) => ({
@@ -36,9 +39,10 @@ const cats = [{ value: "", label: "All Categories" }, ...SITE.categories];
         </select>
       </div>
 
+      {features.catalogueDownload && <CatalogueDownload total={productsData.length} />}
       <p class="search-count" id="search-count" role="status"></p>
       <div class="product-grid" id="product-grid"></div>
-      <noscript><p>The catalogue search needs JavaScript. The full list is at <a href="/llms-full.txt">the catalogue list</a>.</p></noscript>
+      <noscript><p>The catalogue search needs JavaScript. The full list is at <a href="/llms-full.txt">the catalogue list</a>.{features.catalogueDownload && <> You can also <a href={downloadPath("csv")} download>download it as CSV</a>.</>}</p></noscript>
       <div class="pagination" id="pagination"></div>
 
     </div>

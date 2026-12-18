@@ -21,9 +21,9 @@ Ordered UI first, then wiring, then the file writers (per AGENTS.md). Each item 
 
 ### Tier 1 - UI (inert)
 
-- [ ] Add one flag, `catalogueDownload`, in `data/features.json`. The products page and the download files read it.
-- [ ] Add `src/components/CatalogueDownload.astro`: a label ("Download all 1,066 products:") and two outline buttons, CSV and Excel, under the search bar. Each button is 44 px high or more. On a phone the buttons share the row at equal width.
-- [ ] The `<noscript>` note links to the CSV file.
+- [x] Add one flag, `catalogueDownload`, in `data/features.json`. The products page and the download files read it.
+- [x] Add `src/components/CatalogueDownload.astro`: a label ("Download all 1,066 products:") and two outline buttons, CSV and Excel, under the search bar. Each button is 44 px high or more. On a phone the buttons share the row at equal width.
+- [x] The `<noscript>` note links to the CSV file.
 
 ### Tier 2 - Rows and static files
 
