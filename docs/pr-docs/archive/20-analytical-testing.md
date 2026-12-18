@@ -1,6 +1,6 @@
 # PR 20: Analytical Testing Service Page
 
-Status: underway
+Status: done (merged on 2026-12-18, commit `aa7ddd6`, on Shaun's go-ahead; the Netlify preview was not walked by the agent)
 
 Branch: `feature/analytical-testing`
 
@@ -52,4 +52,4 @@ The agent checked the built site with Playwright in Chromium (`astro preview`) o
 
 ## Related Docs
 
-- [PR 19: Download the Catalogue as CSV or Excel](./archive/19-catalogue-download.md)
+- [PR 19: Download the Catalogue as CSV or Excel](./19-catalogue-download.md)

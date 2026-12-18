@@ -1,6 +1,6 @@
 # PR 21: SDS and CoA on Each Product Page
 
-Status: underway
+Status: done (merged on 2026-12-18, commit `076bb15`, on Shaun's go-ahead; the Netlify preview was not walked by the agent)
 
 Branch: `feature/product-documents`
 
@@ -69,4 +69,4 @@ The agent ran these with Playwright in Chromium on the built site (`astro previe
 
 ## Related Docs
 
-- [PR 19: Download the Catalogue as CSV or Excel](./archive/19-catalogue-download.md)
+- [PR 19: Download the Catalogue as CSV or Excel](./19-catalogue-download.md)

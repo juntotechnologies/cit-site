@@ -6,15 +6,15 @@ Short PR-specific notes for completed and planned work.
 
 | Doc | Description |
 |-----|-------------|
-| [PR 22: SMILES for Each Product, Checked and Ready for Marketplaces](./22-smiles.md) | SMILES and InChIKey from PubChem, checked against our formula with RDKit; SDF export for marketplaces. |
-| [PR 21: SDS and CoA on Each Product Page](./21-product-documents.md) | A Documents block on each product page: download the SDS and CoA, or request them. |
-| [PR 20: Analytical Testing Service Page](./20-analytical-testing.md) | Add a non-GMP HPLC and GC testing service, open to any customer. |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive
 
 | Doc | Description |
 |-----|-------------|
+| [PR 22: SMILES for Each Product, Checked and Ready for Marketplaces](./archive/22-smiles.md) | SMILES and InChIKey from PubChem, checked against our formula with RDKit; SDF export for marketplaces. |
+| [PR 21: SDS and CoA on Each Product Page](./archive/21-product-documents.md) | A Documents block on each product page: download the SDS and CoA, or request them. |
+| [PR 20: Analytical Testing Service Page](./archive/20-analytical-testing.md) | Add a non-GMP HPLC and GC testing service, open to any customer. |
 | [PR 19: Download the Catalogue as CSV or Excel](./archive/19-catalogue-download.md) | Download the full or the filtered catalogue as CSV or Excel from the products page. |
 | [PR 17: Larger Structure Images on Product Cards](./archive/17-larger-structure-images.md) | Draw each structure at the size of its card, with a layout check that fails when it is too small. |
 | [PR 15: Fix Cut Product Formulas and Add an Analytics Consent Notice](./archive/15-product-formulas-and-consent-notice.md) | Fix 12 cut formulas and 2 cut names, and ask the visitor before Google Analytics runs. |

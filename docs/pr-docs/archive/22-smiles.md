@@ -1,6 +1,6 @@
 # PR 22: SMILES for Each Product, Checked and Ready for Marketplaces
 
-Status: underway
+Status: done (merged on 2026-12-18, commit `be7604d`, on Shaun's go-ahead; the Netlify preview was not walked by the agent)
 
 Branch: `feature/smiles`
 
@@ -89,4 +89,4 @@ The agent ran the checked items on 2026-12-18. Shaun did not run them.
 
 ## Related Docs
 
-- [PR 19: Download the Catalogue as CSV or Excel](./archive/19-catalogue-download.md)
+- [PR 19: Download the Catalogue as CSV or Excel](./19-catalogue-download.md)
