@@ -1,6 +1,6 @@
-# PR planned: Analytical Testing Service Page
+# PR 20: Analytical Testing Service Page
 
-Status: planned
+Status: underway
 
 Branch: `feature/analytical-testing`
 
@@ -20,20 +20,23 @@ Ordered least to most consequential.
 
 ### Tier 1 - Content
 
-- [ ] Add the `analytical-testing` service to `src/data/services.ts`, `published: true`: what we test, methods, overflow capacity, how to start. Claim HPLC and GC only.
-- [ ] The page links to the Request for Quotation form through the existing link phrase.
+- [x] Add the `analytical-testing` service to `src/data/services.ts`, `published: true`: what we test, methods, overflow capacity, how to start. Claim HPLC and GC only.
+- [x] The page links to the Request for Quotation form through the existing link phrase.
 
 ### Tier 2 - Checks
 
-- [ ] `npm run lint`, `npm test`, `npm run build`, `npm run check:dist`, `npm run check:layout`.
-- [ ] Look at the page at 390 and 1440 px.
+- [x] `npm run lint`, `npm test`, `npm run build`, `npm run check:dist`, `npm run check:layout`.
+- [x] Look at the page at 390 and 1440 px.
 
 ## Smoke Tests
 
-- [ ] Open Services. The Analytical Testing card shows, with a Learn more link.
-- [ ] Open the Services menu. Analytical Testing is in the list.
-- [ ] Open the page. It says HPLC and GC, says non-GMP, and the Request for Quotation link opens the RFQ form.
-- [ ] At 390 px, nothing scrolls sideways.
+The agent checked the built site with Playwright in Chromium (`astro preview`) on 2026-12-18. Shaun did not run them.
+
+- [x] Open Services. The Analytical Testing card shows, with a Learn more link.
+- [x] Open the Services menu. Analytical Testing is in the list (the menu is built from the same published list).
+- [x] Open the page. It says HPLC and GC, says non-GMP, and the Request for Quotation link points to the RFQ form.
+- [x] At 390 px, nothing scrolls sideways.
+- [ ] Walk the Netlify deploy preview (the agent's network does not allow the preview host).
 
 ## Product Decisions
 
