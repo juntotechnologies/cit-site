@@ -1,0 +1,15 @@
+---
+/** The download row of the products page: a label and one button per format. Each button links to the full file; a script swaps in the search results. */
+import { FORMAT_KEYS, FORMATS, downloadLabel, downloadName, downloadPath } from "../lib/catalogue-export.js";
+
+interface Props { total: number }
+const { total } = Astro.props;
+---
+<div class="catalogue-download" id="catalogue-download">
+  <p class="catalogue-download-label" id="catalogue-download-label" aria-live="polite">{downloadLabel(total, false)}</p>
+  <div class="catalogue-download-buttons">
+    {FORMAT_KEYS.map((format) => (
+      <a class="btn btn-outline" href={downloadPath(format)} download={downloadName(format, false)} data-format={format}>{FORMATS[format].label}</a>
+    ))}
+  </div>
+</div>

@@ -623,6 +623,23 @@ footer { background: var(--color-footer); color: var(--gray-400); font-size: 0.8
 }
 .search-count { color: var(--gray-600); font-size: 0.85rem; margin-bottom: 1rem; }
 
+/* The catalogue download row: a label and equal outline buttons, one per format. */
+.catalogue-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+.catalogue-download[hidden] { display: none; }
+.catalogue-download-label { color: var(--gray-600); font-size: 0.9rem; }
+.catalogue-download-buttons { display: flex; gap: 0.5rem; }
+.catalogue-download-buttons .btn { min-width: 6.5rem; padding: 0.5rem 1rem; }
+@media (max-width: 540px) {
+  .catalogue-download-buttons { width: 100%; }
+  .catalogue-download-buttons .btn { flex: 1; min-width: 0; }
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
