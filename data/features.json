@@ -1,3 +1,4 @@
 {
-  "catalogueDownload": true
+  "catalogueDownload": true,
+  "productDocuments": true
 }

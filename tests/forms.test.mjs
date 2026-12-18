@@ -54,3 +54,10 @@ test("the quotation form fills from the address of the page", () => {
   assert.equal(window.document.getElementById("cas-num").value, "67-64-1");
   assert.equal(window.document.getElementById("cit-num").value, "");
 });
+
+test("the quotation form puts a note from the address into the comments", () => {
+  const window = new Window();
+  window.document.body.innerHTML = '<input id="chem-name"><textarea id="rfq-comments"></textarea>';
+  prefillRfq(window.document, "?product=Acetone&note=Please%20send%20the%20SDS.");
+  assert.equal(window.document.getElementById("rfq-comments").value, "Please send the SDS.");
+});

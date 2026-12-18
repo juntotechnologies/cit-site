@@ -1,4 +1,8 @@
 import { z } from "zod";
+import { isDocumentHref } from "../lib/product-documents.js";
+
+/** An SDS or CoA address: a /documents/ path (a file in public/documents/) or an https:// address. */
+const documentHref = z.string().refine(isDocumentHref, { message: "must be a /documents/ path or an https:// address" }).optional();
 
 export const ProductSchema = z.object({
   catalog_number:   z.string().optional(),
@@ -20,6 +24,9 @@ export const ProductSchema = z.object({
   smiles:           z.string().optional(),
   inchikey:         z.string().regex(/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/, "must be a standard InChIKey").optional(),
   pubchem_cid:      z.number().int().positive().optional(),
+  // Document fields (see docs/product-documents.md)
+  sds_url:          documentHref,
+  coa_url:          documentHref,
 });
 
 export type Product = z.infer<typeof ProductSchema>;

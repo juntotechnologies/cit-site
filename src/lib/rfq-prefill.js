@@ -1,7 +1,7 @@
-/** Fills the quotation form from the address of the page: ?product=, ?cat= and ?cas= name a catalogue entry. */
+/** Fills the quotation form from the address of the page: ?product=, ?cat= and ?cas= name a catalogue entry; ?note= goes into the comments. */
 import { onPageLoad } from "./page-lifecycle.js";
 
-const FIELDS = { product: "chem-name", cat: "cit-num", cas: "cas-num" };
+const FIELDS = { product: "chem-name", cat: "cit-num", cas: "cas-num", note: "rfq-comments" };
 
 function fillField(document, params, [param, id]) {
   const value = params.get(param);

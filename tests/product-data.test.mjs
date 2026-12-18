@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { DOCUMENT_TYPES, isDocumentHref, isLocalDocument } from "../src/lib/product-documents.js";
 
 const products = JSON.parse(readFileSync(new URL("../data/products.json", import.meta.url), "utf8"));
 const metadata = JSON.parse(readFileSync(new URL("../data/metadata.json", import.meta.url), "utf8"));
@@ -84,4 +85,17 @@ function structureFieldCount(product) {
 test("a product has all three structure fields or none: scripts/smiles.py writes them together", () => {
   const partial = products.filter((product) => ![0, STRUCTURE_FIELDS.length].includes(structureFieldCount(product)));
   assert.deepEqual(partial.map((product) => product.catalog_number), []);
+});
+
+function documentHrefs(product) {
+  return DOCUMENT_TYPES.map((type) => product[type.field]).filter(Boolean);
+}
+
+function assertDocumentHref(href) {
+  assert.ok(isDocumentHref(href), `${href} should be a /documents/ path or an https:// address`);
+  if (isLocalDocument(href)) assert.ok(existsSync(new URL(`../public${href}`, import.meta.url)), `${href} should exist in public/`);
+}
+
+test("each SDS and CoA address is allowed, and each site path has its file in public/", () => {
+  products.flatMap(documentHrefs).forEach(assertDocumentHref);
 });
