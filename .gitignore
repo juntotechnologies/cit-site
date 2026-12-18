@@ -26,3 +26,5 @@ email_archive/
 # Generated review output (scripts/parse-product-docx.mjs)
 scripts/out/
 .cache/
+__pycache__/
+.pytest_cache/
