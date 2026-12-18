@@ -27,9 +27,9 @@ Ordered UI first, then wiring, then the file writers (per AGENTS.md). Each item 
 
 ### Tier 2 - Rows and static files
 
-- [ ] Test first: `catalogueRows` gives a header and one row per product: CIT #, name, CAS, formula, molecular weight, category label, full product page address. A missing fact is an empty cell. A molecular weight is a number only when the number keeps the exact text. Tests: `tests/catalogue-table.test.mjs`.
-- [ ] Test first: `toCsv` quotes a cell that holds a comma, a quote or a line break, doubles each quote, ends lines with CRLF, starts with a UTF-8 byte order mark, and puts `'` before a cell that starts with `=`, `+`, `-` or `@`. Tests: `tests/csv.test.mjs`.
-- [ ] Add `/downloads/chem-is-try-catalogue.csv`, built from all products. No file when the flag is off.
+- [x] Test first: `catalogueRows` gives a header and one row per product: CIT #, name, CAS, formula, molecular weight, category label, full product page address. A missing fact is an empty cell. A molecular weight is a number only when the number keeps the exact text. Tests: `tests/catalogue-table.test.mjs`.
+- [x] Test first: `toCsv` quotes a cell that holds a comma, a quote or a line break, doubles each quote, ends lines with CRLF, starts with a UTF-8 byte order mark, and puts `'` before a cell that starts with `=`, `+`, `-` or `@`. Tests: `tests/csv.test.mjs`.
+- [x] Add `/downloads/chem-is-try-catalogue.csv`, built from all products. No file when the flag is off.
 
 ### Tier 3 - Excel file
 

@@ -1,8 +1,11 @@
-/** The catalogue download formats: where each file lives, its name and the label above the buttons. */
+/** The catalogue download formats: where each file lives, its name, the label above the buttons and the writer of its bytes. */
+import { catalogueRows } from "./catalogue-table.js";
+import { toCsv } from "./csv.js";
+
 const BASE_NAME = "chem-is-try-catalogue";
 
 export const FORMATS = {
-  csv: { label: "CSV", mime: "text/csv;charset=utf-8" },
+  csv: { label: "CSV", mime: "text/csv;charset=utf-8", write: toCsv },
   xlsx: { label: "Excel", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
 };
 
@@ -25,4 +28,9 @@ function resultsLabel(count) {
 /** The text above the buttons: all products, or the results of the current search. */
 export function downloadLabel(count, filtered) {
   return filtered ? resultsLabel(count) : `Download all ${count.toLocaleString("en-US")} products:`;
+}
+
+/** The file of one format for the given entries ({ product, path }). The build writes the full file; the browser writes the search results. */
+export function catalogueFile(format, site, entries) {
+  return FORMATS[format].write(catalogueRows(site, entries));
 }

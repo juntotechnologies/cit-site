@@ -29,3 +29,10 @@ test("the label states all products, or the count of the results", () => {
   assert.equal(downloadLabel(42, true), "Download these 42 results:");
   assert.equal(downloadLabel(1, true), "Download this 1 result:");
 });
+
+test("the CSV file holds the header and one line per product", async () => {
+  const { catalogueFile } = await import("../src/lib/catalogue-export.js");
+  const { site } = await import("./helpers/site.mjs");
+  const text = catalogueFile("csv", site, [{ product: { name: "A, B", cas: "56-05-3" }, path: "/p/" }]);
+  assert.equal(text, '\uFEFFCIT #,Name,CAS,Molecular formula,Molecular weight,Category,Product page\r\n,"A, B",56-05-3,,,,https://chem-is-try.com/p/\r\n');
+});
