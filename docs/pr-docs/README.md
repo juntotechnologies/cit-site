@@ -6,13 +6,13 @@ Short PR-specific notes for completed and planned work.
 
 | Doc | Description |
 |-----|-------------|
-| [PR 24: Say Where We Manufacture Without Claiming a Running India Plant](./24-india-wording.md) | One line: "in the USA and India" in place of "at our US and India facilities". |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive
 
 | Doc | Description |
 |-----|-------------|
+| [PR 24: Say Where We Manufacture Without Claiming a Running India Plant](./archive/24-india-wording.md) | One line: "in the USA and India" in place of "at our US and India facilities". |
 | [PR 23: Remove the cGMP Claims From the Public Site](./archive/23-cgmp-claims.md) | Remove the four cGMP claims; a test stops new ones. |
 | [PR 22: SMILES for Each Product, Checked and Ready for Marketplaces](./archive/22-smiles.md) | SMILES and InChIKey from PubChem, checked against our formula with RDKit; SDF export for marketplaces. |
 | [PR 21: SDS and CoA on Each Product Page](./archive/21-product-documents.md) | A Documents block on each product page: download the SDS and CoA, or request them. |
