@@ -1,4 +1,4 @@
-# PR: December 2026 Product List
+# PR 25: December 2026 Product List
 
 Status: in-scope work complete (3 items held back, see Scope)
 
