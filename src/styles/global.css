@@ -710,6 +710,9 @@ footer { background: var(--color-footer); color: var(--gray-400); font-size: 0.8
 .product-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.9rem; }
 .product-table th, .product-table td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid var(--gray-200); }
 .product-table th { background: var(--gray-100); font-weight: 600; width: 35%; color: var(--gray-600); }
+/* A long formula, SMILES or InChIKey breaks anywhere, so the table never scrolls sideways on a phone. */
+.product-table td { overflow-wrap: anywhere; }
+.product-table .structure-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
 .rfq-cta { background: var(--blue-pale); border-radius: var(--radius); padding: 1.25rem; text-align: center; margin-top: 1rem; }
 .rfq-cta p { margin-bottom: 0.75rem; color: var(--gray-600); }
 

@@ -20,6 +20,10 @@ export const ProductSchema = z.object({
   synonyms:         z.string().optional(),
   description:      z.string().optional(),
   tags:             z.array(z.string()).optional(),
+  // Structure fields, written by scripts/smiles.py after the formula check
+  smiles:           z.string().optional(),
+  inchikey:         z.string().regex(/^[A-Z]{14}-[A-Z]{10}-[A-Z]$/, "must be a standard InChIKey").optional(),
+  pubchem_cid:      z.number().int().positive().optional(),
   // Document fields (see docs/product-documents.md)
   sds_url:          documentHref,
   coa_url:          documentHref,

@@ -1,7 +1,7 @@
-/** The catalogue as a table: a header row, then one row per product. The CSV and the Excel writers read it. */
+/** The catalogue as a table: a header row, then one row per product. The CSV and the Excel writers read it, and scripts/smiles.py turns the CSV into an SDF. */
 import { absoluteUrl } from "./seo.js";
 
-export const CATALOGUE_HEADER = ["CIT #", "Name", "CAS", "Molecular formula", "Molecular weight", "Category", "Product page"];
+export const CATALOGUE_HEADER = ["CIT #", "Name", "CAS", "Molecular formula", "Molecular weight", "Category", "Product page", "SMILES", "InChIKey"];
 
 /** A weight is a number only when the number keeps the exact text, so "12.10" stays "12.10". */
 function weightCell(text = "") {
@@ -24,7 +24,8 @@ function textCell(fact) {
 function productRow(site, entry) {
   const { product, path } = entry;
   const facts = [product.catalog_number, product.name, product.cas, product.molecular_formula].map(textCell);
-  return [...facts, weightCell(product.molecular_weight), categoryLabel(site.categories, product.category), absoluteUrl(site.company, path)];
+  const structure = [product.smiles, product.inchikey].map(textCell);
+  return [...facts, weightCell(product.molecular_weight), categoryLabel(site.categories, product.category), absoluteUrl(site.company, path), ...structure];
 }
 
 /** The header and one row per entry. `site` needs `company.siteUrl` and `categories`; `entries` is a list of { product, path }. */

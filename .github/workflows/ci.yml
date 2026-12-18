@@ -30,6 +30,11 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Run Python tests (scripts/smiles.py)
+        run: |
+          python3 -m pip install --quiet rdkit pytest
+          python3 -m pytest -q tests/python
+
       - name: Build site
         run: npm run build
 

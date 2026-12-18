@@ -76,6 +76,17 @@ test("product names are complete where a supplier name once ended mid-word", () 
   assert.equal(productByNumber("T079").name, "TETRAMETHYLAMMONIUM HYDROXIDE, 25 WT.% SOLUTION IN METHANOL");
 });
 
+const STRUCTURE_FIELDS = ["smiles", "inchikey", "pubchem_cid"];
+
+function structureFieldCount(product) {
+  return STRUCTURE_FIELDS.filter((field) => product[field] !== undefined).length;
+}
+
+test("a product has all three structure fields or none: scripts/smiles.py writes them together", () => {
+  const partial = products.filter((product) => ![0, STRUCTURE_FIELDS.length].includes(structureFieldCount(product)));
+  assert.deepEqual(partial.map((product) => product.catalog_number), []);
+});
+
 function documentHrefs(product) {
   return DOCUMENT_TYPES.map((type) => product[type.field]).filter(Boolean);
 }

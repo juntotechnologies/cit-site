@@ -1,6 +1,6 @@
 {
   "widths": [360, 390, 430, 820, 1440],
-  "pages": ["/", "/about/", "/products/", "/products/12027-06-4/", "/services/", "/services/custom-synthesis/", "/faq/", "/contact/", "/rfq/", "/privacy-policy/", "/nonexistent/"],
+  "pages": ["/", "/about/", "/products/", "/products/12027-06-4/", "/products/1668-00-4/", "/services/", "/services/custom-synthesis/", "/faq/", "/contact/", "/rfq/", "/privacy-policy/", "/nonexistent/"],
   "headings": "h1, h2",
   "maxHeadingLines": 2,
   "frames": [".header-inner", ".container", ".footer-top", ".page-hero", ".about-slider"],
