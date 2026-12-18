@@ -68,6 +68,8 @@ Run on the head commit. Node 22 in the agent container.
 | `npm run check:dist` | Reads `dist/` | pass; the download files are not in the sitemap |
 | `npm run check:layout` | Chromium, 11 pages, 5 widths | pass (run with the container's Chromium, because the pinned Playwright had no browser here) |
 | Excel file | `unzip -t`, openpyxl with warnings as errors, LibreOffice convert | pass; 1,067 rows, CAS all text |
+| GitHub CI, Test and build | `pull_request` run on the PR | pass |
+| Netlify deploy preview | Deploy | built; not walked: this agent's network does not allow the preview host |
 
 ## Product Decisions
 
