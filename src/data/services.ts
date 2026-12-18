@@ -92,7 +92,7 @@ export const services: ServicePage[] = [
     slug: "custom-manufacturing",
     title: "Custom Manufacturing",
     shortDescription:
-      "Scale-up from lab to production. We manufacture advanced organic intermediates at our US and India facilities with rigorous quality control.",
+      "Scale-up from lab to production. We manufacture advanced organic intermediates in the USA and India with rigorous quality control.",
     published: true,
     images: {
       layout: "banner",
