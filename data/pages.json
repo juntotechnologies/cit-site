@@ -23,7 +23,7 @@
     {
       "path": "/services/",
       "title": "Services",
-      "description": "{name} offers custom synthesis, manufacturing, process development, contract R&D, and cGMP services.",
+      "description": "{name} offers custom synthesis, manufacturing, process development, contract R&D, and analytical testing.",
       "menu": "Services",
       "footer": "Services"
     },
