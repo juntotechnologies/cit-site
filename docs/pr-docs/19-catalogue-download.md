@@ -39,20 +39,35 @@ Ordered UI first, then wiring, then the file writers (per AGENTS.md). Each item 
 
 ### Tier 4 - Filtered download in the browser
 
-- [ ] Test first: with no search and no filter, the label states all products and each button keeps its link to the static file. With a search, the label states the result count, and a press builds the file in the browser from the results. With no results, the download row hides. Tests: `tests/catalogue-download.test.mjs`.
-- [ ] Wire `src/lib/catalogue-download.js` on the products page. It reads the search field and the category filter and calls `filterProducts`. It does not change `src/lib/product-search.js`.
-- [ ] Run `npm run lint`, `npm test`, `npm run build`, `npm run check:dist`, `npm run check:layout`.
+- [x] Test first: with no search and no filter, the label states all products and each button keeps its link to the static file. With a search, the label states the result count, and a press builds the file in the browser from the results. With no results, the download row hides. Tests: `tests/catalogue-download.test.mjs`.
+- [x] Wire `src/lib/catalogue-download.js` on the products page. It reads the search field and the category filter and calls `filterProducts`. It does not change `src/lib/product-search.js`.
+- [x] Run `npm run lint`, `npm test`, `npm run build`, `npm run check:dist`, `npm run check:layout`.
 
 ## Smoke Tests
 
-Manual checks in the running site.
+The agent ran the checked items with Playwright in Chromium against `astro dev` on 2026-12-18, and read the files back with openpyxl and LibreOffice. Shaun did not run them.
 
-- [ ] Open `/products/` with no search. Press CSV. The file holds 1,066 rows. Open it in Excel or Google Sheets: names with commas stay in one cell.
-- [ ] Press Excel. The file opens. The CAS column shows `56-05-3` as text, not a date. The header row is bold and stays in view.
-- [ ] Search `chloride`. The label states the result count. Press CSV and Excel. Each file holds only those results.
-- [ ] Pick the Inorganic category. The download holds 18 rows.
-- [ ] Search `zzzz`. The download row hides.
-- [ ] At 390 px, the buttons are easy to tap and the row does not scroll sideways.
+- [x] Open `/products/` with no search. Press CSV. The file holds 1,066 rows. Names with commas stay in one cell (read back in LibreOffice).
+- [x] Press Excel. The file opens. The CAS column shows `56-05-3` as text, not a date. The header row is bold and stays in view.
+- [x] Search `chloride`. The label states the result count (69). Press CSV and Excel. Each file holds only those 69 results.
+- [x] Pick the Inorganic category. The download holds 18 rows.
+- [x] Search `zzzz`. The download row hides.
+- [x] At 390 px, the buttons are easy to tap and the row does not scroll sideways (`check:layout`, 44 px rule).
+- [ ] Walk the Netlify deploy preview: press both buttons, with and without a search.
+- [ ] Open both files in real Excel on a Mac or a PC.
+
+## Verification
+
+Run on the head commit. Node 22 in the agent container.
+
+| Check | Method | Result |
+|---|---|---|
+| `npm run lint` | ESLint over the repo | pass |
+| `npm test` | `node --test` | 186 pass |
+| `npm run build` | Astro build | 1081 pages, plus `/downloads/chem-is-try-catalogue.csv` (125 KB) and `.xlsx` (592 KB) |
+| `npm run check:dist` | Reads `dist/` | pass; the download files are not in the sitemap |
+| `npm run check:layout` | Chromium, 11 pages, 5 widths | pass (run with the container's Chromium, because the pinned Playwright had no browser here) |
+| Excel file | `unzip -t`, openpyxl with warnings as errors, LibreOffice convert | pass; 1,067 rows, CAS all text |
 
 ## Product Decisions
 
@@ -61,6 +76,8 @@ Manual checks in the running site.
 - With no filter, the button links to a file built at build time. This works with no script, and an agent can fetch it. With a filter, the browser builds the file from the same code.
 - The Excel file is written by a small writer in this repo (stored ZIP, inline strings), not by a library. The build and the browser share it, and nothing new ships to the browser from npm.
 - Columns: CIT #, name, CAS, formula, molecular weight, category, product page. The old WordPress address, the image file and the tags stay out.
+- The Category column holds the main category only. A filter on a tag (for example Bulk) can give rows whose Category says Organic, as the cards do today.
+- The Excel file is stored, not compressed (592 KB for the full catalogue). Compression in the browser needs `deflate-raw`, which Node 20 in CI does not have. Revisit if the size matters.
 
 ## Scope
 

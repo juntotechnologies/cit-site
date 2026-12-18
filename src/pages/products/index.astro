@@ -15,6 +15,8 @@ const productViewData = productsData.map((product) => ({
 }));
 
 const cats = [{ value: "", label: "All Categories" }, ...SITE.categories];
+// What the download row needs to write rows in the browser; null keeps it unwired when the flag is off.
+const downloadSite = features.catalogueDownload ? { company: { siteUrl: SITE.company.siteUrl }, categories: SITE.categories } : null;
 ---
 <Layout>
 
@@ -49,11 +51,11 @@ const cats = [{ value: "", label: "All Categories" }, ...SITE.categories];
   </div>
 </Layout>
 
-<script define:vars={{ products: productViewData, CIT_LABEL }}>
+<script define:vars={{ products: productViewData, CIT_LABEL, downloadSite }}>
   // define:vars scripts are always rendered inline (Astro never bundles
   // them), so they can't use `import`. Hand the data off to the bundled
   // script below via a page-scoped global instead.
-  window.__PRODUCT_SEARCH_DATA__ = { products, CIT_LABEL };
+  window.__PRODUCT_SEARCH_DATA__ = { products, CIT_LABEL, downloadSite };
 </script>
 <script>
   // Deliberately no `type="module"` here: Astro bundles plain <script>
@@ -61,6 +63,8 @@ const cats = [{ value: "", label: "All Categories" }, ...SITE.categories];
   // type="module" is left untouched/unbundled, which would ship a raw,
   // unresolvable `import` straight to the browser.
   import { initProductSearch } from "../../lib/product-search.js";
-  const { products, CIT_LABEL } = window.__PRODUCT_SEARCH_DATA__;
+  import { initCatalogueDownload } from "../../lib/catalogue-download.js";
+  const { products, CIT_LABEL, downloadSite } = window.__PRODUCT_SEARCH_DATA__;
   initProductSearch(products, CIT_LABEL);
+  if (downloadSite) initCatalogueDownload(products, downloadSite);
 </script>
