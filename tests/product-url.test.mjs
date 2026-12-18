@@ -39,7 +39,7 @@ test("duplicate or invalid CAS data falls back to catalog-number product URLs", 
   assert.equal(getProductPath(productByCatalog("P048"), products), "/products/p048/");
   assert.equal(getProductPath(productByCatalog("P049"), products), "/products/p049/");
   assert.equal(getProductPath(productByCatalog("M052"), products), "/products/m052/");
-  assert.equal(getProductPath(productByCatalog("P019"), products), "/products/p019/");
+  assert.equal(getProductPath(productByCatalog("A097"), products), "/products/a097/");
 });
 
 test("dot-separated CAS values are normalized only when checksum-valid", () => {
