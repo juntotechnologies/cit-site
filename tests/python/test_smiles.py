@@ -195,3 +195,23 @@ def test_products_json_is_written_as_the_repo_formats_it(tmp_path):
     path = tmp_path / "p.json"
     smiles.write_products(path, [{"name": "Café", "cas": "1-1-1"}])
     assert path.read_text() == json.dumps([{"name": "Café", "cas": "1-1-1"}], indent=2, ensure_ascii=False) + "\n"
+
+
+# shared structures
+
+def test_products_that_share_a_structure_all_go_to_review_with_the_structure_kept():
+    accepted = {"status": "accepted", "smiles": "Nc1ccccc1", "inchikey": "PAYRUJLWNCNPSJ-UHFFFAOYSA-N", "pubchem_cid": 6115, "formula": "C6H7N", "mw": 93.13}
+    other = {"status": "accepted", "smiles": "c1ccccc1", "inchikey": "UHOVQNZJYSORNB-UHFFFAOYSA-N", "pubchem_cid": 241, "formula": "C6H6", "mw": 78.11}
+    flagged = smiles.flag_shared_structures({"V001": dict(accepted), "V003": dict(accepted), "B1": dict(other)})
+    assert flagged["B1"]["status"] == "accepted"
+    for key in ("V001", "V003"):
+        assert flagged[key]["status"] == "shared_structure"
+        assert flagged[key]["candidate_smiles"] == "Nc1ccccc1"
+        assert flagged[key]["candidate_cid"] == 6115
+        assert flagged[key]["candidate_formula"] == "C6H7N"
+
+
+def test_judge_keeps_the_formula_and_weight_of_an_accepted_structure():
+    result = smiles.judge({"molecular_formula": "C6H7N"}, [candidate(6115, "Nc1ccccc1")])
+    assert result["formula"] == "C6H7N"
+    assert result["mw"] == 93.13

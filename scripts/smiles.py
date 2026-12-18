@@ -6,7 +6,8 @@
 
 fetch  Looks up each CAS number on PubChem. A structure is accepted only when the
        formula RDKit computes from it equals our formula, element by element.
-       Accepted: `smiles` (RDKit canonical), `inchikey` and `pubchem_cid` go into
+       A structure that two or more products got goes to review too. Accepted:
+       `smiles` (RDKit canonical), `inchikey` and `pubchem_cid` go into
        data/products.json. Every other product goes to the review list with its reason.
 sdf    Converts the site's catalogue CSV (built by `npm run build` at
        dist/downloads/chem-is-try-catalogue.csv) into an SDF with 2D coordinates.
@@ -186,8 +187,23 @@ def judge(product: dict, candidates: list[dict]) -> dict:
     for candidate in candidates:
         seen = describe(candidate["smiles"])
         if seen and seen["counts"] == ours:
-            return {"status": "accepted", "smiles": seen["smiles"], "inchikey": seen["inchikey"], "pubchem_cid": candidate["cid"]}
+            return {"status": "accepted", "smiles": seen["smiles"], "inchikey": seen["inchikey"], "pubchem_cid": candidate["cid"], "formula": seen["formula"], "mw": seen["mw"]}
     return {"status": "formula_mismatch", **review}
+
+
+def flag_shared_structures(results: dict[str, dict]) -> dict[str, dict]:
+    """Sends every product whose accepted structure another product also got to review as `shared_structure`.
+
+    Two products with one structure are either a duplicate listing or a CAS number and formula copied
+    from another product (seen: vanillin with the CAS and formula of vanillylamine HCl). Only a person can tell.
+    """
+    by_key = collections.Counter(result["inchikey"] for result in results.values() if result["status"] == "accepted")
+    flagged = {}
+    for key, result in results.items():
+        if result["status"] == "accepted" and by_key[result["inchikey"]] > 1:
+            result = {"status": "shared_structure", "candidate_cid": result["pubchem_cid"], "candidate_smiles": result["smiles"], "candidate_formula": result["formula"], "candidate_mw": result["mw"]}
+        flagged[key] = result
+    return flagged
 
 
 # PubChem
@@ -329,6 +345,7 @@ def fetch(products_path: Path, review_path: Path, cache_path: Path) -> collectio
                 print(f"{index}/{len(products)}", file=sys.stderr)
     finally:
         get.save()
+    results = flag_shared_structures(results)
     write_products(products_path, apply_results(products, results))
     review_path.parent.mkdir(parents=True, exist_ok=True)
     with open(review_path, "w", encoding="utf-8", newline="") as target:
