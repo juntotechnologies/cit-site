@@ -34,7 +34,7 @@ test("the CSV file holds the header and one line per product", async () => {
   const { catalogueFile } = await import("../src/lib/catalogue-export.js");
   const { site } = await import("./helpers/site.mjs");
   const text = catalogueFile("csv", site, [{ product: { name: "A, B", cas: "56-05-3" }, path: "/p/" }]);
-  assert.equal(text, '\uFEFFCIT #,Name,CAS,Molecular formula,Molecular weight,Category,Product page\r\n,"A, B",56-05-3,,,,https://chem-is-try.com/p/\r\n');
+  assert.equal(text, '\uFEFFCIT #,Name,CAS,Molecular formula,Molecular weight,Category,Product page,SMILES,InChIKey\r\n,"A, B",56-05-3,,,,https://chem-is-try.com/p/,,\r\n');
 });
 
 test("the Excel file is a workbook whose sheet holds the rows", async () => {

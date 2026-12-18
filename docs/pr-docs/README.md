@@ -6,6 +6,7 @@ Short PR-specific notes for completed and planned work.
 
 | Doc | Description |
 |-----|-------------|
+| [PR 22: SMILES for Each Product, Checked and Ready for Marketplaces](./22-smiles.md) | SMILES and InChIKey from PubChem, checked against our formula with RDKit; SDF export for marketplaces. |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive

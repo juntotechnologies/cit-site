@@ -1,6 +1,6 @@
-# PR planned: SMILES for Each Product, Checked and Ready for Marketplaces
+# PR 22: SMILES for Each Product, Checked and Ready for Marketplaces
 
-Status: planned
+Status: underway
 
 Branch: `feature/smiles`
 
@@ -21,20 +21,20 @@ Ordered UI first, then wiring, then the data work.
 
 ### Tier 1 - UI and schema
 
-- [ ] Add the optional fields `smiles`, `inchikey` and `pubchem_cid` to the product schema. The InChIKey must have the standard form.
-- [ ] The product page shows SMILES and InChIKey rows when present, and a PubChem link. Long SMILES wrap inside the table.
+- [x] Add the optional fields `smiles`, `inchikey` and `pubchem_cid` to the product schema. The InChIKey must have the standard form.
+- [x] The product page shows SMILES and InChIKey rows when present, and a PubChem link. Long SMILES wrap inside the table.
 
 ### Tier 2 - Downloads
 
-- [ ] Test first: the catalogue table adds SMILES and InChIKey columns. Tests: `tests/catalogue-table.test.mjs`.
+- [x] Test first: the catalogue table adds SMILES and InChIKey columns. Tests: `tests/catalogue-table.test.mjs`.
 
 ### Tier 3 - Enrichment script (Python, RDKit)
 
-- [ ] Test first: `parse_formula` reads our notations into element counts: dots and middle dots, spaces, leading multipliers (`2HCl`), groups in brackets, and common case typos (`HCL`, `SIH`). A variable hydrate (`xH2O`) is flagged, not guessed. Tests: `tests/python/test_smiles.py`.
-- [ ] Test first: `judge` accepts a candidate only when the RDKit formula equals ours; picks the matching candidate when PubChem gives several; reports `no_cas`, `no_formula`, `not_found`, `unparsed_formula` or `formula_mismatch` otherwise.
+- [x] Test first: `parse_formula` reads our notations into element counts: dots and middle dots, spaces, leading multipliers (`2HCl`), groups in brackets, and common case typos (`HCL`, `SIH`). A variable hydrate (`xH2O`) is flagged, not guessed. Tests: `tests/python/test_smiles.py`.
+- [x] Test first: `judge` accepts a candidate only when the RDKit formula equals ours; picks the matching candidate when PubChem gives several; reports `no_cas`, `no_formula`, `not_found`, `unparsed_formula` or `formula_mismatch` otherwise.
 - [ ] `scripts/smiles.py fetch`: look up each CAS on PubChem (registry-number cross-reference, then name), at most 4 requests a second, with a local cache. Write accepted SMILES (RDKit canonical), InChIKey and CID into `data/products.json`, and every other product into `docs/vendor-reviews/smiles-review.csv` with the reason.
-- [ ] `scripts/smiles.py sdf`: write an SDF (2D coordinates; CIT #, name, CAS, formula, MW, URL as fields) for the marketplace upload.
-- [ ] CI runs the Python tests.
+- [x] `scripts/smiles.py sdf`: write an SDF (2D coordinates; CIT #, name, CAS, formula, MW, URL as fields) for the marketplace upload.
+- [x] CI runs the Python tests.
 
 ### Tier 4 - Data
 

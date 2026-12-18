@@ -81,7 +81,7 @@ test("with a search, a CSV press saves only the results under the filtered name"
   assert.equal(saved[0].blob.type, "text/csv;charset=utf-8");
   const lines = (await saved[0].blob.text()).trim().split("\r\n");
   assert.equal(lines.length, 2);
-  assert.equal(lines[1], 'S001,"Sodium Chloride, fine",7647-14-5,,,Inorganic,https://chem-is-try.com/products/7647-14-5/');
+  assert.equal(lines[1], 'S001,"Sodium Chloride, fine",7647-14-5,,,Inorganic,https://chem-is-try.com/products/7647-14-5/,,');
 });
 
 test("with a search, an Excel press saves a workbook", async () => {

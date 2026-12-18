@@ -73,6 +73,15 @@ const rfqHref = `/rfq/?product=${encodeURIComponent(p.name || "")}&cat=${encodeU
             {p.molecular_weight && (
               <tr><th>Molecular Weight</th><td>{p.molecular_weight} g/mol</td></tr>
             )}
+            {p.smiles && (
+              <tr><th>SMILES</th><td class="structure-id">{p.smiles}</td></tr>
+            )}
+            {p.inchikey && (
+              <tr><th>InChIKey</th><td class="structure-id">{p.inchikey}</td></tr>
+            )}
+            {p.pubchem_cid && (
+              <tr><th>PubChem</th><td><a href={`https://pubchem.ncbi.nlm.nih.gov/compound/${p.pubchem_cid}`} target="_blank" rel="noopener">CID {p.pubchem_cid}</a></td></tr>
+            )}
             {p.purity && (
               <tr><th>Purity</th><td>{p.purity}</td></tr>
             )}
