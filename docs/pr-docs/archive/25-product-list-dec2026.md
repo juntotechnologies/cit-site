@@ -1,6 +1,6 @@
 # PR 25: December 2026 Product List
 
-Status: in-scope work complete (3 items held back, see Scope)
+Status: done (3 items held back, see Scope)
 
 Branch: `feature/product-list-dec2026`
 

@@ -6,13 +6,13 @@ Short PR-specific notes for completed and planned work.
 
 | Doc | Description |
 |-----|-------------|
-| [PR 25: December 2026 Product List](./25-product-list-dec2026.md) | Add 62 products, remove 2, renumber 2 and fix CAS numbers checked on PubChem; moved pages redirect; DEA List I guard. |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive
 
 | Doc | Description |
 |-----|-------------|
+| [PR 25: December 2026 Product List](./archive/25-product-list-dec2026.md) | Add 62 products, remove 2, renumber 2 and fix CAS numbers checked on PubChem; moved pages redirect; DEA List I guard. |
 | [PR 24: Say Where We Manufacture Without Claiming a Running India Plant](./archive/24-india-wording.md) | One line: "in the USA and India" in place of "at our US and India facilities". |
 | [PR 23: Remove the cGMP Claims From the Public Site](./archive/23-cgmp-claims.md) | Remove the four cGMP claims; a test stops new ones. |
 | [PR 22: SMILES for Each Product, Checked and Ready for Marketplaces](./archive/22-smiles.md) | SMILES and InChIKey from PubChem, checked against our formula with RDKit; SDF export for marketplaces. |
