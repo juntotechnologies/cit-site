@@ -6,6 +6,7 @@ Short PR-specific notes for completed and planned work.
 
 | Doc | Description |
 |-----|-------------|
+| [PR 24: Say Where We Manufacture Without Claiming a Running India Plant](./24-india-wording.md) | One line: "in the USA and India" in place of "at our US and India facilities". |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive

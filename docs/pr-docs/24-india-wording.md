@@ -1,4 +1,4 @@
-# PR: Say Where We Manufacture Without Claiming a Running India Plant
+# PR 24: Say Where We Manufacture Without Claiming a Running India Plant
 
 Status: in-scope work complete
 
