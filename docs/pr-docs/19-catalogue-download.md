@@ -33,9 +33,9 @@ Ordered UI first, then wiring, then the file writers (per AGENTS.md). Each item 
 
 ### Tier 3 - Excel file
 
-- [ ] Test first: `crc32` and `zipStore` write a valid ZIP (stored, no compression) that a reader can list and read back. Tests: `tests/zip.test.mjs`.
-- [ ] Test first: `toXlsx` writes the parts of a workbook. Each text cell is an inline string, so a CAS number stays text. Each number cell is a number. The header row is bold and frozen. XML special characters are escaped. Tests: `tests/xlsx.test.mjs`.
-- [ ] Add `/downloads/chem-is-try-catalogue.xlsx`, built from all products. Open it in LibreOffice: the CAS column shows `56-05-3`, not a date.
+- [x] Test first: `crc32` and `zipStore` write a valid ZIP (stored, no compression) that a reader can list and read back. Tests: `tests/zip.test.mjs`.
+- [x] Test first: `toXlsx` writes the parts of a workbook. Each text cell is an inline string, so a CAS number stays text. Each number cell is a number. The header row is bold and frozen. XML special characters are escaped. Tests: `tests/xlsx.test.mjs`.
+- [x] Add `/downloads/chem-is-try-catalogue.xlsx`, built from all products. Open it in LibreOffice: the CAS column shows `56-05-3`, not a date.
 
 ### Tier 4 - Filtered download in the browser
 

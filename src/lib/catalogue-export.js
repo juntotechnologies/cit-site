@@ -1,12 +1,13 @@
 /** The catalogue download formats: where each file lives, its name, the label above the buttons and the writer of its bytes. */
 import { catalogueRows } from "./catalogue-table.js";
 import { toCsv } from "./csv.js";
+import { toXlsx } from "./xlsx.js";
 
 const BASE_NAME = "chem-is-try-catalogue";
 
 export const FORMATS = {
   csv: { label: "CSV", mime: "text/csv;charset=utf-8", write: toCsv },
-  xlsx: { label: "Excel", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+  xlsx: { label: "Excel", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", write: toXlsx },
 };
 
 export const FORMAT_KEYS = Object.keys(FORMATS);
