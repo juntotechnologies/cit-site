@@ -185,6 +185,52 @@ export const services: ServicePage[] = [
     ],
   },
   {
+    slug: "analytical-testing",
+    title: "Analytical Testing",
+    shortDescription:
+      "HPLC and GC testing for research and development: purity, assay, impurity profiles, method work and overflow capacity for your lab. Non-GMP.",
+    published: true,
+    sections: [
+      {
+        paragraphs: [
+          "CHEM-IS-TRY, Inc. offers HPLC and GC testing to any customer. Send us your samples, and our chemists run them and send back a report with the chromatograms and the raw data.",
+          "This service is non-GMP. It suits research and development, screening, supplier checks and in-process work. It is not for GMP release testing.",
+        ],
+      },
+      {
+        heading: "Tests We Run",
+        listItems: [
+          "Purity by HPLC or GC (area percent)",
+          "Assay against a reference standard",
+          "Impurity and related-substance profiles",
+          "Identity check against a reference standard",
+          "Checks of a supplier's certificate of analysis",
+          "In-process checks for reactions and purifications",
+        ],
+      },
+      {
+        heading: "Methods",
+        listItems: [
+          "We run your existing method",
+          "We develop and optimize a new HPLC or GC method",
+          "We transfer a method from your lab to ours",
+        ],
+      },
+      {
+        heading: "Overflow Capacity for Your Lab",
+        paragraphs: [
+          "When your lab is busy or an instrument is down, we run your samples on your methods and return the results and the raw data, so your timelines hold.",
+        ],
+      },
+      {
+        heading: "How to Start",
+        paragraphs: [
+          "Send a Request for Quotation with the sample type, the number of samples, the tests you need and the turnaround you need. We reply with a price and a timeline.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "cgmp",
     title: "cGMP",
     shortDescription:

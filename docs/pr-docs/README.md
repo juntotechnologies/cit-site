@@ -7,6 +7,7 @@ Short PR-specific notes for completed and planned work.
 | Doc | Description |
 |-----|-------------|
 | [PR 21: SDS and CoA on Each Product Page](./21-product-documents.md) | A Documents block on each product page: download the SDS and CoA, or request them. |
+| [PR 20: Analytical Testing Service Page](./20-analytical-testing.md) | Add a non-GMP HPLC and GC testing service, open to any customer. |
 | [PR 9: Add July 2026 Product Batch to Catalogue](./9-product-catalogue-upload-jul2026.md) | Parse ~102 new products (with structure images) out of a dropped-in Word doc and merge them into the catalogue. |
 
 ### Archive
