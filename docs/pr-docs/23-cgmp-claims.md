@@ -1,4 +1,4 @@
-# PR: Remove the cGMP Claims From the Public Site
+# PR 23: Remove the cGMP Claims From the Public Site
 
 Status: in-scope work complete
 
